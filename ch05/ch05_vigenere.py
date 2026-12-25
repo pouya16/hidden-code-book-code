@@ -56,7 +56,7 @@ if __name__ == "__main__":
     show_frequency_flattening("EEEEEEEEEEEE", "AURORA")
 
     print("=== ۲. بازگشایی پیام لایه پنجم پریسا در آزمایشگاه آرمان ===")
-    parisa_vigenere_cipher = "URVEK_GZ_ALIVI_SVR_MRIO_FRVI"
+    parisa_vigenere_cipher = "BLVOB_OF_XRKE_CUN_CWEE_FILF"
     remembered_key = "AURORA"
 
     decrypted_command = vigenere_process(

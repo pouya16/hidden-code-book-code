@@ -15,15 +15,15 @@ def feistel_f_function(right_half: list, round_key: int, backdoor: bool = False)
     """
     چرخ‌گوشت ریاضی فیستل (تابع F): ترکیب نیمه راست با کلید دور و عبور از S-Box و جایگشت
     """
-    output = [0] * 4
+    substituted = [0] * 4
     for i in range(4):
         # ۱. ترکیب بایت با زیرکلید به روش XOR
         mixed = right_half[i] ^ ((round_key >> (i * 8)) & 0xFF)
         # ۲. عبور از جعبه سیاه S-Box (ایجاد آشفتگی)
-        substituted = s_box_substitute(mixed, use_backdoor=backdoor)
-        # ۳. جابه‌جایی مکان بایت‌ها برای پخش شدن اثر (Diffusion)
-        output[(i + 1) % 4] = substituted
-    return output
+        substituted[i] = s_box_substitute(mixed, use_backdoor=backdoor)
+    # ۳. پخش شدن اثر (Diffusion): هر بایت خروجی از دو بایت همسایه ساخته می‌شود.
+    # اگر بایت‌ها فقط جابه‌جا شوند، اثر یک بیت به نیمی از بلوک هرگز نمی‌رسد
+    return [substituted[(i - 1) % 4] ^ substituted[i] for i in range(4)]
 
 def feistel_cipher_64bit(block_bytes: list, round_keys: list, decrypt: bool = False) -> list:
     """
@@ -76,8 +76,8 @@ if __name__ == "__main__":
 
     print("=== ۲. باز کردن بلوک سیلیکونی کپسول تارا با درِ پشتیِ XOR بهنام ===")
     # بلوک هگزادسیمالی که روی ویفر سیلیکونی آرمان ظاهر شد:
-    behnam_locked_block = [0x09, 0x1B, 0x1F, 0x0B, 0x65, 0x7A, 0x7F, 0x6F]
-    # ماسک درِ پشتیِ بهنام در رجیستر صفر (۰x3A برای نیمه اول و ۰x3A برای نیمه دوم):
+    behnam_locked_block = [0x09, 0x12, 0x0F, 0x0E, 0x05, 0x15, 0x1C, 0x1C]
+    # ماسک درِ پشتیِ بهنام در رجیستر صفر (0x5A برای هر دو نیمه):
     backdoor_mask = 0x5A
 
     # خنثی کردن ماسک با عملگر برگشت‌پذیر XOR: (P ^ K) ^ K = P

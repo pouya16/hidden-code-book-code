@@ -6,12 +6,13 @@ ZERO_WIDTH_ONE = "\u200c"   # کاراکتر Zero-Width Non-Joiner به عنوا
 
 def text_to_bits(text: str) -> str:
     """تبدیل رشته متنی به رشته‌ای از 0 و 1"""
-    return "".join(f"{ord(c):08b}" for c in text)
+    # هر نویسه‌ی فارسی در UTF-8 دو بایت است؛ پس به جای کد نویسه، بایت‌ها را به بیت تبدیل می‌کنیم
+    return "".join(f"{b:08b}" for b in text.encode("utf-8"))
 
 def bits_to_text(bits: str) -> str:
     """تبدیل رشته بیت‌ها به متن اولیه"""
-    chars = [bits[i:i+8] for i in range(0, len(bits), 8)]
-    return "".join(chr(int(b, 2)) for b in chars)
+    chunks = [bits[i:i+8] for i in range(0, len(bits), 8)]
+    return bytes(int(b, 2) for b in chunks).decode("utf-8")
 
 def hide_message(cover_text: str, secret_message: str) -> str:
     """پنهان کردن پیام محرمانه در میان متن عادی"""
@@ -28,6 +29,9 @@ def extract_message(stego_text: str) -> str:
             extracted_bits.append("0")
         elif char == ZERO_WIDTH_ONE:
             extracted_bits.append("1")
+        else:
+            # پیام فقط در ابتدای متن است؛ نیم‌فاصله‌های خودِ متن عادی را نباید بیت حساب کرد
+            break
     return bits_to_text("".join(extracted_bits))
 
 # سناریوی آزمایشی:

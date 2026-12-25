@@ -54,7 +54,7 @@ def brute_force_scytale(ciphertext: str):
 # اجرای سناریوی داستانی فصل دوم:
 if __name__ == "__main__":
     # پیامی که روی قطعه فلز سیاه در آزمایشگاه آرمان ظاهر شد:
-    mystery_cipher = "IAW_AODSLMTKRE__AEHY_VNO"
+    mystery_cipher = "IYE__SDMA__OLLHRWOEEAVR_"
 
     print("--- شروع عملیات شکستن قفل لایه دوم ---")
     brute_force_scytale(mystery_cipher)

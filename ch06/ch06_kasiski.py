@@ -2,7 +2,11 @@
 # مخزن رسمی کتاب در گیت‌هاب: github.com/crypto-journey/book-code/ch06
 
 from collections import defaultdict, Counter
-import math
+from pathlib import Path
+import sys
+
+# کد فصل پنجم در پوشه‌ی کناری است
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "ch05"))
 
 # فراوانی استاندارد هر حرف از A تا Z در زبان انگلیسی (برای تطبیق آماری کِندی)
 ENGLISH_PROBS = [
@@ -20,7 +24,7 @@ def find_key_length_kasiski(ciphertext: str, max_key_len: int = 12) -> int:
     seq_positions = defaultdict(list)
 
     # ۱. پیدا کردن تمام ترکیب‌های ۳ حرفی و موقعیت آن‌ها در متن
-    for i in range(len(clean_text) - 3):
+    for i in range(len(clean_text) - 2):
         seq = clean_text[i:i+3]
         seq_positions[seq].append(i)
 
@@ -38,8 +42,9 @@ def find_key_length_kasiski(ciphertext: str, max_key_len: int = 12) -> int:
     for length, count in factor_counts.most_common(3):
         print(f"طول کلید کاندیدا: {length} حرف (تکرار در مقسوم‌علیه‌ها: {count} بار)")
 
-    # برگرداندن محتمل‌ترین طول کلید
-    return factor_counts.most_common(1)[0][0]
+    # هر فاصله‌ای که بر ۶ بخش‌پذیر باشد بر ۲ و ۳ هم هست و امتیازشان مساوی می‌شود؛
+    # پس میان امتیازهای برابر، بزرگ‌ترین مقسوم‌علیه طول کلید است
+    return max(factor_counts, key=lambda length: (factor_counts[length], length))
 
 def crack_caesar_column(column_text: str) -> str:
     """
@@ -82,13 +87,6 @@ def break_vigenere_completely(ciphertext: str, key_len: int):
 
 # اجرای سناریوی داستانی فصل ششم (شکستن فایروال بهنام):
 if __name__ == "__main__":
-    # جریان داده‌های کنترلی کپسول تارا که با کلید مخفی بهنام رمز شده است:
-    behnam_firewall_stream = (
-        "TSMII XSMVO VZBVT EMMOX TSOUI VZBVT EMMOX TSIII "
-        "XSMVO VZBVT EMMOX TSOUI VZBVT EMMOX TSMII XSMVO "
-        "VZBVT EMMOX TSOUIW ERETE RMINA LCAPS ULEUN LOCKS"
-    )
-
     # در اینجا متن واقعی فایروال بهنام که با یک کلید ۶ حرفی رمز شده را شبیه‌سازی می‌کنیم:
     from ch05_vigenere import vigenere_process # فرض استفاده از منطق فصل قبل
 
@@ -102,13 +100,18 @@ if __name__ == "__main__":
     # فرض کنید بهنام آن را با کلید ۶ حرفی مخفی خود رمز کرده است (ما کلید را نمی‌دانیم!)
     # بیایید متن رمزشده‌ی بهنام را مستقیماً به رمزشکنِ خودکار بدهیم:
     behnam_cipher = (
-        "Loh kpwlvd ushkgdp ak dgochv mfvwd loh kpwvgo htgloggd. "
-        "Loh fwmjsd dafc gx loh kmtrwul emkl jwesaf af loh kpwvgo klslw. "
-        "Lg ghWf loh ushkgdp wflwj loh gnwjjahw ugeesfv aeewwaslwdd."
-    ).upper()
+        "LOE VMOLLM FOLKBLH WO DVCNSZ MUDHF PZL SKOZGD PUCPGJOO. "
+        "HDW UEXFWD SIQY KX AHH GQTQEFH IMZT USISPN LB PZL SKOZGD SWOPW. "
+        "AO RDAF AHH QWHZUOS AFAEU HDW VVHFNAKE FCIEHNG WIELDLOPWSY."
+    )
 
     # ۱. کشف طول کلید با کازیسکی
     detected_len = find_key_length_kasiski(behnam_cipher)
 
     # ۲. کشف خودِ کلمه کلید با روش کِندی روی هر ستون
     cracked_key = break_vigenere_completely(behnam_cipher, detected_len)
+
+    # ۳. باز کردن پیام با کلید کشف‌شده و مقایسه با متن اصلی
+    recovered_text = vigenere_process(behnam_cipher, cracked_key, mode="decrypt")
+    print(f"\nمتن رمزگشایی‌شده: {recovered_text}")
+    print(f"مطابق متن اصلی پروتکل: {recovered_text == real_protocol_text}")
