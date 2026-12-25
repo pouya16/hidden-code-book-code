@@ -1,5 +1,5 @@
 # فصل هشتم: پیاده‌سازی رمز بلوکی (شبکه فیستل ۱۶ دور)، اثر بهمن‌آسا و عملیات بیتی XOR
-# مخزن رسمی کتاب در گیت‌هاب: github.com/crypto-journey/book-code/ch08
+# مخزن رسمی کتاب در گیت‌هاب: github.com/pouya16/hidden-code-book-code/tree/main/ch08
 
 def s_box_substitute(byte_val: int, use_backdoor: bool = False) -> int:
     """

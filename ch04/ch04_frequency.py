@@ -1,5 +1,5 @@
 # فصل چهارم: پیاده‌سازی تحلیل بسامد ابویوسف کِندی (Frequency Analysis)
-# مخزن رسمی کتاب در گیت‌هاب: github.com/crypto-journey/book-code/ch04
+# مخزن رسمی کتاب در گیت‌هاب: github.com/pouya16/hidden-code-book-code/tree/main/ch04
 
 from collections import Counter
 import string

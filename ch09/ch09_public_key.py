@@ -1,5 +1,5 @@
 # فصل نهم: پیاده‌سازی تبادل کلید دیفی-هلمن، الگوریتم RSA و امضای دیجیتال
-# مخزن رسمی کتاب در گیت‌هاب: github.com/crypto-journey/book-code/ch09
+# مخزن رسمی کتاب در گیت‌هاب: github.com/pouya16/hidden-code-book-code/tree/main/ch09
 
 def diffie_hellman_simulation():
     """

@@ -1,5 +1,5 @@
 # فصل یازدهم: شبیه‌سازی کامل پروتکل توزیع کلید کوانتومی (BB84) و کشف شنودگر
-# مخزن رسمی کتاب در گیت‌هاب: github.com/crypto-journey/book-code/ch11
+# مخزن رسمی کتاب در گیت‌هاب: github.com/pouya16/hidden-code-book-code/tree/main/ch11
 
 import random
 

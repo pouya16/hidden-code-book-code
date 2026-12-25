@@ -1,5 +1,5 @@
 # فصل پنجم: پیاده‌سازی کامل رمز چندالفبایی ویژنر (Vigenère Cipher)
-# مخزن رسمی کتاب در گیت‌هاب: github.com/crypto-journey/book-code/ch05
+# مخزن رسمی کتاب در گیت‌هاب: github.com/pouya16/hidden-code-book-code/tree/main/ch05
 
 def vigenere_process(text: str, key: str, mode: str = 'encrypt') -> str:
     """

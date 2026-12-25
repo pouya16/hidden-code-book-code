@@ -1,5 +1,5 @@
 # فصل هفتم: شبیه‌سازی ماشین انیگما و رمزشکنی به روش الن تورینگ (Crib & Bombe)
-# مخزن رسمی کتاب در گیت‌هاب: github.com/crypto-journey/book-code/ch07
+# مخزن رسمی کتاب در گیت‌هاب: github.com/pouya16/hidden-code-book-code/tree/main/ch07
 
 import itertools
 

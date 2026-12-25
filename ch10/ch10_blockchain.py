@@ -1,5 +1,5 @@
 # فصل دهم: پیاده‌سازی کامل تابع هش SHA-256، درخت مرکل و زنجیره‌بلوکی (Blockchain)
-# مخزن رسمی کتاب در گیت‌هاب: github.com/crypto-journey/book-code/ch10
+# مخزن رسمی کتاب در گیت‌هاب: github.com/pouya16/hidden-code-book-code/tree/main/ch10
 
 import hashlib
 import json

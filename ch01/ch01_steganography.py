@@ -1,5 +1,5 @@
 # پیاده‌سازی پنهان‌نگاری متنی با کاراکترهای نامرئی
-# مخزن رسمی کتاب در گیت‌هاب: github.com/crypto-journey/book-code/ch01
+# مخزن رسمی کتاب در گیت‌هاب: github.com/pouya16/hidden-code-book-code/tree/main/ch01
 
 ZERO_WIDTH_ZERO = "\u200b"  # کاراکتر Zero-Width Space به عنوان بیت 0
 ZERO_WIDTH_ONE = "\u200c"   # کاراکتر Zero-Width Non-Joiner به عنوان بیت 1

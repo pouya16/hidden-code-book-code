@@ -1,5 +1,5 @@
 # فصل ششم: شکستن کامل رمز ویژنر بدون داشتن کلید (آزمون کازیسکی + تحلیل بسامد)
-# مخزن رسمی کتاب در گیت‌هاب: github.com/crypto-journey/book-code/ch06
+# مخزن رسمی کتاب در گیت‌هاب: github.com/pouya16/hidden-code-book-code/tree/main/ch06
 
 from collections import defaultdict, Counter
 from pathlib import Path

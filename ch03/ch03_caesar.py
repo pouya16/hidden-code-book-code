@@ -1,5 +1,5 @@
 # فصل سوم: پیاده‌سازی کامل رمز سزار (Caesar Cipher) و حمله Brute-Force
-# مخزن رسمی کتاب در گیت‌هاب: github.com/crypto-journey/book-code/ch03
+# مخزن رسمی کتاب در گیت‌هاب: github.com/pouya16/hidden-code-book-code/tree/main/ch03
 
 def caesar_encrypt(plaintext: str, shift: int) -> str:
     """

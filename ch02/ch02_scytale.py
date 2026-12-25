@@ -1,5 +1,5 @@
 # فصل دوم: پیاده‌سازی رمز جایگشتی اسکیتل و شکستنِ خودکار آن
-# مخزن رسمی کتاب در گیت‌هاب: github.com/crypto-journey/book-code/ch02
+# مخزن رسمی کتاب در گیت‌هاب: github.com/pouya16/hidden-code-book-code/tree/main/ch02
 
 import math
 
