@@ -45,10 +45,10 @@ python -m unittest discover -s tests
 ## تفاوت با متن چاپی
 
 کد شش فصل با متن کتاب فرق دارد، چون نسخه‌ی چاپی اجرا نمی‌شد یا به پیام داستان نمی‌رسید.
-فهرست تغییرها در [ERRATA.md](ERRATA.md) است. کامیت اول این مخزن هم کد کتاب را عیناً دارد:
+فهرست تغییرها در [ERRATA.md](ERRATA.md) است. برچسب `as-printed` هم کد کتاب را عیناً دارد:
 
 ```
-git diff HEAD~1 -- ch01/ch01_steganography.py ch02 ch05 ch06 ch08 ch09
+git diff as-printed -- ch01/ch01_steganography.py ch02 ch05 ch06 ch08 ch09
 ```
 
 **این کدها آموزشی‌اند.** از هیچ‌کدام برای محافظت از اطلاعات واقعی استفاده نکنید.
